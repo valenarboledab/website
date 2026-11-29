@@ -48,12 +48,32 @@ footer{margin-top:clamp(40px,5vw,72px);padding:24px 0 40px;border-top:1px solid 
 .tabs [aria-selected=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
 .files{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
 .file{display:block;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:18px 20px;text-decoration:none}
-.file:hover{border-color:var(--brown)}
+@media (hover: hover) and (pointer: fine){
+.file:hover{border-color:var(--brown)}}
 .file b{display:block;font-weight:600;margin-bottom:4px}
 .file span{color:var(--mute);font-size:14px}
 @media (prefers-reduced-motion:reduce){.load{transition:none}}
 </style>
 <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
+<style id="emil-touch">
+/* Emil Kowalski · mobile-native: se siente app, no web */
+html{-webkit-tap-highlight-color:transparent}
+a,button,[role="button"],[onclick],label,summary{touch-action:manipulation}
+button,[role="button"],.pill,.pill-btn,.pill-dark,.pill-ghost,.btn-dark,.btn-olive,.btn-outline,.btn-white,.nav-cta,.footer-cta,.float-cta,.fsend,.ftab,.filter-pill,.wk-cta,.pt-btn,.jo-sub-btn,.pr-cta-btn,.ct-fab-btn{-webkit-user-select:none;user-select:none}
+/* emil-design-eng: los botones responden al presionarlos */
+button:active,.pill:active,.pill-btn:active,.pill-dark:active,.pill-ghost:active,.btn-dark:active,.btn-olive:active,.btn-outline:active,.btn-white:active,.nav-cta:active,.footer-cta:active,.float-cta:active,.fsend:active,.ftab:active,.filter-pill:active,.wk-cta:active,.pt-btn:active,.jo-sub-btn:active,.pr-cta-btn:active,.ct-fab-btn:active{transform:scale(.97)}
+/* en celular el iPhone no hace zoom al escribir */
+@media (pointer:coarse){input,textarea,select,.ftextarea,.fselect{font-size:16px}}
+/* en pantallas táctiles, lo que antes solo salía con hover queda visible */
+@media (hover:none){
+.proj-card .proj-info{opacity:1;transform:none}
+#page-projects .wcard .wcard-ov{opacity:1}
+#page-projects .wcard .wcard-label{opacity:0}
+#page-projects .wcard .wcard-info,#page-projects .wcard .wcard-arr{opacity:1;transform:none}
+}
+@media (prefers-reduced-motion:reduce){button:active,[class*="btn"]:active,[class*="pill"]:active{transform:none}}
+</style>
+<script>document.addEventListener('touchstart',function(){},{passive:true});</script>
 </head>
 <body>
 <div class="wrap">

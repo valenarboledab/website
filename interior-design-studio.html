@@ -111,10 +111,29 @@ html{color-scheme:dark}
 body[data-theme="light"]{color-scheme:light}
 body{margin:0;background:var(--anatomy-page);color:var(--anatomy-text);font:14px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
 .iso-page{width:min(760px,100% - 32px);margin:64px auto 96px}
-</style><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script></head><body class="iso" data-theme="light"><section id="sv-burgos">
+</style><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script><style id="emil-touch">
+/* Emil Kowalski · mobile-native: se siente app, no web */
+html{-webkit-tap-highlight-color:transparent}
+a,button,[role="button"],[onclick],label,summary{touch-action:manipulation}
+button,[role="button"],.pill,.pill-btn,.pill-dark,.pill-ghost,.btn-dark,.btn-olive,.btn-outline,.btn-white,.nav-cta,.footer-cta,.float-cta,.fsend,.ftab,.filter-pill,.wk-cta,.pt-btn,.jo-sub-btn,.pr-cta-btn,.ct-fab-btn{-webkit-user-select:none;user-select:none}
+/* emil-design-eng: los botones responden al presionarlos */
+button:active,.pill:active,.pill-btn:active,.pill-dark:active,.pill-ghost:active,.btn-dark:active,.btn-olive:active,.btn-outline:active,.btn-white:active,.nav-cta:active,.footer-cta:active,.float-cta:active,.fsend:active,.ftab:active,.filter-pill:active,.wk-cta:active,.pt-btn:active,.jo-sub-btn:active,.pr-cta-btn:active,.ct-fab-btn:active{transform:scale(.97)}
+/* en celular el iPhone no hace zoom al escribir */
+@media (pointer:coarse){input,textarea,select,.ftextarea,.fselect{font-size:16px}}
+/* en pantallas táctiles, lo que antes solo salía con hover queda visible */
+@media (hover:none){
+.proj-card .proj-info{opacity:1;transform:none}
+#page-projects .wcard .wcard-ov{opacity:1}
+#page-projects .wcard .wcard-label{opacity:0}
+#page-projects .wcard .wcard-info,#page-projects .wcard .wcard-arr{opacity:1;transform:none}
+}
+@media (prefers-reduced-motion:reduce){button:active,[class*="btn"]:active,[class*="pill"]:active{transform:none}}
+</style>
+<script>document.addEventListener('touchstart',function(){},{passive:true});</script>
+</head><body class="iso" data-theme="light"><section id="sv-burgos">
 <style>
 #sv-burgos{position:relative;height:1100vh;background:#f0eeed;color:#4a4540;font-family:'DM Sans',system-ui,sans-serif;margin:0 0 16px}
-#sv-burgos .st{position:sticky;top:0;height:100vh;overflow:hidden}
+#sv-burgos .st{position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden}
 #sv-burgos canvas{display:block;width:100%;height:100%}
 #sv-burgos .st:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(240,238,237,.9) 0,rgba(240,238,237,.55) 26%,rgba(240,238,237,0) 46%);pointer-events:none;transition:opacity .8s}
 #sv-burgos.night .st:after{opacity:.2}
@@ -349,7 +368,8 @@ let qq=0;addEventListener('scroll',()=>{if(!qq){qq=1;requestAnimationFrame(()=>{
 .sv-spain .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
 .sv-spain a{display:block;color:inherit;text-decoration:none;border-radius:18px;overflow:hidden;background:#ede8de}
 .sv-spain img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .6s}
-.sv-spain a:hover img{transform:scale(1.04)}
+@media (hover: hover) and (pointer: fine){
+.sv-spain a:hover img{transform:scale(1.04)}}
 .sv-spain .t{padding:14px 16px 16px}.sv-spain .t b{display:block;font-weight:500;font-size:16px}.sv-spain .t span{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#9a7f61}
 </style>
 <small>Projects in Spain</small><h2>Designed for <em>Spain</em></h2>
@@ -438,7 +458,9 @@ let qq=0;addEventListener('scroll',()=>{if(!qq){qq=1;requestAnimationFrame(()=>{
 .iso .bz-stage[data-floor] .lv[data-on] .it[data-p]{cursor:grab}
 .iso .bz-stage[data-dragging],.iso .bz-stage[data-dragging] .it[data-p]{cursor:grabbing}
 .iso .bz-stage[data-floor] .lv[data-on] .iso-line[data-tone="hi"]{stroke:var(--anatomy-hi)}
-.iso .bz-stage[data-floor] .lv[data-on] .it[data-p]:hover .iso-edge,.iso .it[data-pick] .iso-edge{stroke:var(--anatomy-lit)}
+.iso .it[data-pick] .iso-edge{stroke:var(--anatomy-lit)}
+@media (hover: hover) and (pointer: fine){
+.iso .bz-stage[data-floor] .lv[data-on] .it[data-p]:hover .iso-edge{stroke:var(--anatomy-lit)}}
 .iso .it[data-pick] .iso-top{fill:var(--anatomy-lit-top)}
 .iso .bz-tools{display:flex;gap:6px;margin:10px 0 0}
 .iso .bz-tools button{font:inherit;font-size:12px;color:var(--anatomy-strong);background:var(--anatomy-card);border:1px solid var(--anatomy-mid);border-radius:999px;padding:5px 14px;cursor:pointer}
@@ -451,7 +473,9 @@ let qq=0;addEventListener('scroll',()=>{if(!qq){qq=1;requestAnimationFrame(()=>{
 .iso .bz-plan .pl-planks{stroke:#c49d70;stroke-width:.25;fill:none;pointer-events:none}
 .iso .bz-plan .pl-item{stroke:#4a4540;stroke-width:.35}
 .iso .bz-plan .pl-item[data-p]{cursor:grab}
-.iso .bz-plan .pl-item[data-p]:hover,.iso .bz-plan [data-pick]{stroke:#000;stroke-width:.7}
+.iso .bz-plan [data-pick]{stroke:#000;stroke-width:.7}
+@media (hover: hover) and (pointer: fine){
+.iso .bz-plan .pl-item[data-p]:hover{stroke:#000;stroke-width:.7}}
 .iso .bz-plan .pl-win{fill:#dfe9ec;stroke:#4a4540;stroke-width:.3}
 .iso .bz-tools .bz-render{background:#4a4540;color:#f5f0e8;border-color:#4a4540}
 .iso .bz-render-view{position:relative;margin:12px 0 0;border-radius:14px;overflow:hidden;border:1px solid var(--anatomy-faint)}

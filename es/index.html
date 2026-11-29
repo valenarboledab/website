@@ -35,8 +35,27 @@ html
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&amp;family=DM+Sans:wght@300;400;500;600&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
-<link href="/css/styles.css?v=20261120b" rel="stylesheet"/>
-<link href="/css/extras.css?v=20261113g" rel="stylesheet"/>
+<link href="/css/styles.css?v=20261129m" rel="stylesheet"/>
+<link href="/css/extras.css?v=20261129m" rel="stylesheet"/>
+<style id="emil-touch">
+/* Emil Kowalski · mobile-native: se siente app, no web */
+html{-webkit-tap-highlight-color:transparent}
+a,button,[role="button"],[onclick],label,summary{touch-action:manipulation}
+button,[role="button"],.pill,.pill-btn,.pill-dark,.pill-ghost,.btn-dark,.btn-olive,.btn-outline,.btn-white,.nav-cta,.footer-cta,.float-cta,.fsend,.ftab,.filter-pill,.wk-cta,.pt-btn,.jo-sub-btn,.pr-cta-btn,.ct-fab-btn{-webkit-user-select:none;user-select:none}
+/* emil-design-eng: los botones responden al presionarlos */
+button:active,.pill:active,.pill-btn:active,.pill-dark:active,.pill-ghost:active,.btn-dark:active,.btn-olive:active,.btn-outline:active,.btn-white:active,.nav-cta:active,.footer-cta:active,.float-cta:active,.fsend:active,.ftab:active,.filter-pill:active,.wk-cta:active,.pt-btn:active,.jo-sub-btn:active,.pr-cta-btn:active,.ct-fab-btn:active{transform:scale(.97)}
+/* en celular el iPhone no hace zoom al escribir */
+@media (pointer:coarse){input,textarea,select,.ftextarea,.fselect{font-size:16px}}
+/* en pantallas táctiles, lo que antes solo salía con hover queda visible */
+@media (hover:none){
+.proj-card .proj-info{opacity:1;transform:none}
+#page-projects .wcard .wcard-ov{opacity:1}
+#page-projects .wcard .wcard-label{opacity:0}
+#page-projects .wcard .wcard-info,#page-projects .wcard .wcard-arr{opacity:1;transform:none}
+}
+@media (prefers-reduced-motion:reduce){button:active,[class*="btn"]:active,[class*="pill"]:active{transform:none}}
+</style>
+<script>document.addEventListener('touchstart',function(){},{passive:true});</script>
 </head>
 <body>
 <!-- ══ CUSTOM CURSOR ══ -->
@@ -105,7 +124,7 @@ html
 <section id="sv-eco" class="sv-home">
 <style>
 #sv-eco{position:relative;height:1200vh;background:#f0eeed;color:#4a4540;font-family:'DM Sans',system-ui,sans-serif;margin:0 0 16px}
-#sv-eco .st{position:sticky;top:0;height:100vh;overflow:hidden}
+#sv-eco .st{position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden}
 #sv-eco canvas{display:block;width:100%;height:100%}
 #sv-eco .st:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(240,238,237,.94) 0,rgba(240,238,237,.6) 28%,rgba(240,238,237,0) 48%);pointer-events:none}
 #sv-eco .cap{z-index:2;position:absolute;left:7vw;bottom:13vh;max-width:min(460px,86vw);opacity:0;transform:translateY(14px);transition:opacity .7s,transform .7s}

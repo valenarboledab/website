@@ -38,7 +38,7 @@ img{display:block;max-width:100%}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:12px;letter-spacing:.22em;font-weight:600;color:var(--ink)}
 .badge{background:var(--brown);color:#f5f0e8;width:30px;height:30px;border-radius:6px;display:grid;place-items:center;font-size:12px;letter-spacing:.04em}
 .nav nav{display:flex;gap:22px;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
-.nav nav a{text-decoration:none;color:var(--mid)}.nav nav a:hover{color:var(--ink)}
+.nav nav a{text-decoration:none;color:var(--mid)}@media (hover: hover) and (pointer: fine){.nav nav a:hover{color:var(--ink)}}
 .lang{border:1px solid var(--line);border-radius:999px;padding:4px 12px}
 .hero{margin:20px auto 0;max-width:1340px;padding:0 16px}
 .hero figure{border-radius:22px;overflow:hidden;aspect-ratio:16/8;background:var(--card)}
@@ -63,7 +63,8 @@ section.gallery h2{font-size:12px;letter-spacing:.2em;text-transform:uppercase;c
 .grid figure{border-radius:16px;overflow:hidden;background:var(--card);aspect-ratio:4/3;position:relative}
 .grid figure:first-child{grid-column:1/-1;aspect-ratio:16/8}
 .grid img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
-.grid figure:hover img{transform:scale(1.03)}
+@media (hover: hover) and (pointer: fine){
+.grid figure:hover img{transform:scale(1.03)}}
 .grid figcaption{position:absolute;left:12px;bottom:12px;background:rgba(245,240,232,.92);color:var(--ink);font-size:12px;padding:4px 11px;border-radius:999px}
 .cta{margin:72px auto 0;background:var(--brown);color:#f5f0e8;border-radius:22px;padding:56px 48px;display:grid;grid-template-columns:1.3fr auto;gap:32px;align-items:center}
 .cta h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:300;font-size:clamp(30px,3.6vw,46px);line-height:1.08;margin-bottom:10px}
@@ -86,6 +87,25 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 }
 </style>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CreativeWork", "@id": "https://studio-valentina.com/projects/edificio-burgos-interior-design-spain/#project", "name": "Edificio Burgos: Interior Design for a Five-Story Building", "headline": "Edificio Burgos: Interior Design for a Five-Story Building", "description": "Full interior design of a 5-story residential building in Burgos, Spain: 3 units, 2 attic penthouses and common areas in a Japandi, organic and Mediterranean style. Moodboards, space planning and 3D renders.", "url": "https://studio-valentina.com/projects/edificio-burgos-interior-design-spain/", "inLanguage": "en", "image": ["https://studio-valentina.com/images/home/img-burgos.webp", "https://studio-valentina.com/COMMERCIAL/Residential%20Building%20%205%20Floors%20-%20Spain/20260302_153940000_iOS.webp", "https://studio-valentina.com/COMMERCIAL/Residential%20Building%20%205%20Floors%20-%20Spain/20260327_224626000_iOS.webp", "https://studio-valentina.com/COMMERCIAL/Residential%20Building%20%205%20Floors%20-%20Spain/20260327_224759000_iOS.webp", "https://studio-valentina.com/COMMERCIAL/Residential%20Building%20%205%20Floors%20-%20Spain/20260327_224921000_iOS.webp", "https://studio-valentina.com/COMMERCIAL/Residential%20Building%20%205%20Floors%20-%20Spain/20260327_225014000_iOS.webp"], "creator": {"@id": "https://studio-valentina.com/#valentina"}, "publisher": {"@id": "https://studio-valentina.com/#studio"}, "locationCreated": {"@type": "Place", "name": "Burgos, Castilla y León, Spain"}, "keywords": "Interior design, Residential building, 3D renders, Japandi, Spain"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Studio Valentina", "item": "https://studio-valentina.com/"}, {"@type": "ListItem", "position": 2, "name": "All projects", "item": "https://studio-valentina.com/projects/"}, {"@type": "ListItem", "position": 3, "name": "Edificio Burgos", "item": "https://studio-valentina.com/projects/edificio-burgos-interior-design-spain/"}]}]}</script>
+<style id="emil-touch">
+/* Emil Kowalski · mobile-native: se siente app, no web */
+html{-webkit-tap-highlight-color:transparent}
+a,button,[role="button"],[onclick],label,summary{touch-action:manipulation}
+button,[role="button"],.pill,.pill-btn,.pill-dark,.pill-ghost,.btn-dark,.btn-olive,.btn-outline,.btn-white,.nav-cta,.footer-cta,.float-cta,.fsend,.ftab,.filter-pill,.wk-cta,.pt-btn,.jo-sub-btn,.pr-cta-btn,.ct-fab-btn{-webkit-user-select:none;user-select:none}
+/* emil-design-eng: los botones responden al presionarlos */
+button:active,.pill:active,.pill-btn:active,.pill-dark:active,.pill-ghost:active,.btn-dark:active,.btn-olive:active,.btn-outline:active,.btn-white:active,.nav-cta:active,.footer-cta:active,.float-cta:active,.fsend:active,.ftab:active,.filter-pill:active,.wk-cta:active,.pt-btn:active,.jo-sub-btn:active,.pr-cta-btn:active,.ct-fab-btn:active{transform:scale(.97)}
+/* en celular el iPhone no hace zoom al escribir */
+@media (pointer:coarse){input,textarea,select,.ftextarea,.fselect{font-size:16px}}
+/* en pantallas táctiles, lo que antes solo salía con hover queda visible */
+@media (hover:none){
+.proj-card .proj-info{opacity:1;transform:none}
+#page-projects .wcard .wcard-ov{opacity:1}
+#page-projects .wcard .wcard-label{opacity:0}
+#page-projects .wcard .wcard-info,#page-projects .wcard .wcard-arr{opacity:1;transform:none}
+}
+@media (prefers-reduced-motion:reduce){button:active,[class*="btn"]:active,[class*="pill"]:active{transform:none}}
+</style>
+<script>document.addEventListener('touchstart',function(){},{passive:true});</script>
 </head>
 <body>
   <div class="nav"><div class="wrap">
@@ -95,7 +115,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <section id="sv-burgos">
 <style>
 #sv-burgos{position:relative;height:1100vh;background:#f0eeed;color:#4a4540;font-family:'DM Sans',system-ui,sans-serif;margin:0 0 16px}
-#sv-burgos .st{position:sticky;top:0;height:100vh;overflow:hidden}
+#sv-burgos .st{position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden}
 #sv-burgos canvas{display:block;width:100%;height:100%}
 #sv-burgos .st:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(240,238,237,.9) 0,rgba(240,238,237,.55) 26%,rgba(240,238,237,0) 46%);pointer-events:none;transition:opacity .8s}
 #sv-burgos.night .st:after{opacity:.2}

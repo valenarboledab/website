@@ -32,7 +32,7 @@ img{display:block;max-width:100%}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:12px;letter-spacing:.22em;font-weight:600;color:var(--ink)}
 .badge{background:var(--brown);color:#f5f0e8;width:30px;height:30px;border-radius:6px;display:grid;place-items:center;font-size:12px;letter-spacing:.04em}
 .nav nav{display:flex;gap:22px;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
-.nav nav a{text-decoration:none;color:var(--mid)}.nav nav a:hover{color:var(--ink)}
+.nav nav a{text-decoration:none;color:var(--mid)}@media (hover: hover) and (pointer: fine){.nav nav a:hover{color:var(--ink)}}
 .lang{border:1px solid var(--line);border-radius:999px;padding:4px 12px}
 .hero{margin:20px auto 0;max-width:1340px;padding:0 16px}
 .hero figure{border-radius:22px;overflow:hidden;aspect-ratio:16/8;background:var(--card)}
@@ -57,7 +57,8 @@ section.gallery h2{font-size:12px;letter-spacing:.2em;text-transform:uppercase;c
 .grid figure{border-radius:16px;overflow:hidden;background:var(--card);aspect-ratio:4/3;position:relative}
 .grid figure:first-child{grid-column:1/-1;aspect-ratio:16/8}
 .grid img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
-.grid figure:hover img{transform:scale(1.03)}
+@media (hover: hover) and (pointer: fine){
+.grid figure:hover img{transform:scale(1.03)}}
 .grid figcaption{position:absolute;left:12px;bottom:12px;background:rgba(245,240,232,.92);color:var(--ink);font-size:12px;padding:4px 11px;border-radius:999px}
 .cta{margin:72px auto 0;background:var(--brown);color:#f5f0e8;border-radius:22px;padding:56px 48px;display:grid;grid-template-columns:1.3fr auto;gap:32px;align-items:center}
 .cta h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:300;font-size:clamp(30px,3.6vw,46px);line-height:1.08;margin-bottom:10px}
@@ -83,7 +84,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .cards a{display:block;text-decoration:none;border-radius:18px;overflow:hidden;background:#f8f4ee;border:1px solid var(--line);height:100%}
 .cards figure{aspect-ratio:4/3;overflow:hidden;background:var(--card)}
 .cards img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
-.cards a:hover img{transform:scale(1.04)}
+@media (hover: hover) and (pointer: fine){
+.cards a:hover img{transform:scale(1.04)}}
 .cards div{padding:16px 18px 20px}
 .cards small{display:block;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--tan);margin-bottom:6px}
 .cards strong{font-family:'Cormorant Garamond',Georgia,serif;font-weight:400;font-size:25px;line-height:1.15;color:var(--ink)}
@@ -94,6 +96,25 @@ article ul{margin:4px 0 18px 20px}article li{margin-bottom:8px}
 </style>
   <meta property="article:published_time" content="2026-11-01">
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "@id": "https://studio-valentina.com/es/blog/neuroarquitectura-en-casa/#article", "headline": "Neuroarquitectura en casa: cómo tu espacio cambia cómo te sientes", "description": "Neuroarquitectura aplicada a tu casa: cómo la luz, la naturaleza, los techos, los materiales y la distribución influyen en cómo te sientes, con ideas fáciles de aplicar.", "inLanguage": "es", "datePublished": "2026-11-01", "dateModified": "2026-11-01", "image": "https://studio-valentina.com/RESIDENTIAL/Residential%20+%20Interior%20Design/Single%20Family%20Arboretum%20-%20United%20States/Living_room_06.webp", "url": "https://studio-valentina.com/es/blog/neuroarquitectura-en-casa/", "mainEntityOfPage": "https://studio-valentina.com/es/blog/neuroarquitectura-en-casa/", "keywords": "Neuroarquitectura, Diseño biofílico, Diseño de interiores, Bienestar, Diseño de casas", "author": {"@type": "Person", "@id": "https://studio-valentina.com/#valentina", "name": "Valentina Arboleda", "url": "https://studio-valentina.com/"}, "publisher": {"@id": "https://studio-valentina.com/#studio"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Studio Valentina", "item": "https://studio-valentina.com/es/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://studio-valentina.com/es/blog/"}, {"@type": "ListItem", "position": 3, "name": "Neuroarquitectura en casa: cómo tu espacio cambia cómo te sientes", "item": "https://studio-valentina.com/es/blog/neuroarquitectura-en-casa/"}]}]}</script>
+<style id="emil-touch">
+/* Emil Kowalski · mobile-native: se siente app, no web */
+html{-webkit-tap-highlight-color:transparent}
+a,button,[role="button"],[onclick],label,summary{touch-action:manipulation}
+button,[role="button"],.pill,.pill-btn,.pill-dark,.pill-ghost,.btn-dark,.btn-olive,.btn-outline,.btn-white,.nav-cta,.footer-cta,.float-cta,.fsend,.ftab,.filter-pill,.wk-cta,.pt-btn,.jo-sub-btn,.pr-cta-btn,.ct-fab-btn{-webkit-user-select:none;user-select:none}
+/* emil-design-eng: los botones responden al presionarlos */
+button:active,.pill:active,.pill-btn:active,.pill-dark:active,.pill-ghost:active,.btn-dark:active,.btn-olive:active,.btn-outline:active,.btn-white:active,.nav-cta:active,.footer-cta:active,.float-cta:active,.fsend:active,.ftab:active,.filter-pill:active,.wk-cta:active,.pt-btn:active,.jo-sub-btn:active,.pr-cta-btn:active,.ct-fab-btn:active{transform:scale(.97)}
+/* en celular el iPhone no hace zoom al escribir */
+@media (pointer:coarse){input,textarea,select,.ftextarea,.fselect{font-size:16px}}
+/* en pantallas táctiles, lo que antes solo salía con hover queda visible */
+@media (hover:none){
+.proj-card .proj-info{opacity:1;transform:none}
+#page-projects .wcard .wcard-ov{opacity:1}
+#page-projects .wcard .wcard-label{opacity:0}
+#page-projects .wcard .wcard-info,#page-projects .wcard .wcard-arr{opacity:1;transform:none}
+}
+@media (prefers-reduced-motion:reduce){button:active,[class*="btn"]:active,[class*="pill"]:active{transform:none}}
+</style>
+<script>document.addEventListener('touchstart',function(){},{passive:true});</script>
 </head><body>
   <div class="nav"><div class="wrap">
     <a class="brand" href="/es/"><span class="badge">VA</span>STUDIO VALENTINA</a>
