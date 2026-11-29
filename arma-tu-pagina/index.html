@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arma tu página web · Studio Valentina</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<script>
+/* ====== CONFIGURACIÓN: cambia solo esto ====== */
+const CONFIG = {
+  // URL de la aplicación web de Google Apps Script (paso 4 de las instrucciones). Vacío = no se envía.
+  SHEET_URL: "https://script.google.com/macros/s/AKfycbxFLpno63WlbIvWUj3jgd_SiVLbhhsAjLdKI784ZIuoP0hJ0RpRHXI9ecfCMEUztmFm_w/exec",
+  // Tu WhatsApp, solo números con código de país.
+  WHATSAPP: "16784905574",
+  // Enlace a los planes (debajo de la clase o tu web).
+  PLANES_URL: ""
+};
+</script>
+<style>
+:root{--bg:#f5f0e8;--card:#ece5da;--ink:#27231f;--body:#4a4540;--tan:#9a7f61;--brown:#72604e;--mid:#7a776f;--warm:#d4c9b8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif;font-size:20px;line-height:1.5}
+.wrap{max-width:760px;margin:0 auto;padding:40px 22px 120px}
+.brand{font-size:14px;letter-spacing:6px;color:var(--tan);text-transform:uppercase}
+h1{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:52px;line-height:1.05;margin:14px 0 10px}
+h1 em{color:var(--brown)}
+.lead{color:var(--body);font-size:20px}
+.steps{display:flex;gap:8px;margin:30px 0 26px}
+.steps i{flex:1;height:6px;border-radius:3px;background:var(--warm)}
+.steps i.on{background:var(--tan)}
+.card{background:#fff;border-radius:24px;padding:30px 28px;box-shadow:0 20px 50px rgba(39,35,31,.08)}
+.step{display:none}.step.on{display:block}
+.part{font-size:14px;letter-spacing:4px;color:var(--tan);text-transform:uppercase;margin-bottom:6px}
+h2{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:36px;line-height:1.1;margin-bottom:22px}
+label.q{display:block;font-weight:500;margin:22px 0 8px}
+label.q small{display:block;font-weight:400;color:var(--mid);font-size:16px}
+input[type=text],input[type=email],input[type=tel],textarea{width:100%;font:inherit;font-size:20px;padding:14px 16px;border:1.5px solid var(--warm);border-radius:14px;background:#fffdf9;color:var(--ink)}
+input:focus,textarea:focus{outline:none;border-color:var(--tan)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips label{cursor:pointer}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips span{display:inline-block;padding:12px 18px;border-radius:30px;border:1.5px solid var(--warm);background:#fffdf9;font-size:18px}
+.chips input:checked+span{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.check{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--card);cursor:pointer}
+.check input{width:28px;height:28px;accent-color:var(--brown);flex:none;margin-top:2px}
+.nav{display:flex;gap:12px;margin-top:30px}
+button{font:inherit;font-weight:700;font-size:20px;border:0;border-radius:40px;padding:16px 28px;cursor:pointer}
+.next{background:var(--ink);color:var(--bg);flex:1}
+.back{background:var(--card);color:var(--ink)}
+.err{color:#a23b2a;font-size:16px;margin-top:10px;min-height:22px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.privacy{font-size:14px;color:var(--mid);margin-top:18px}
+/* popup */
+.overlay{position:fixed;inset:0;background:rgba(39,35,31,.55);display:none;align-items:center;justify-content:center;padding:20px;z-index:10}
+.overlay.on{display:flex}
+.pop{background:var(--bg);border-radius:28px;max-width:640px;width:100%;max-height:92vh;overflow:auto;padding:34px 30px;animation:up .45s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes up{from{transform:translateY(40px) scale(.96);opacity:0}to{transform:none;opacity:1}}
+.pop .plan{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:64px;line-height:1;color:var(--brown);margin:8px 0 4px}
+.pop .price{font-family:'Cormorant Garamond',serif;font-size:32px;margin-bottom:16px}
+.pop ul{list-style:none;margin:10px 0 22px}
+.pop li{padding:10px 0;border-top:1px solid var(--warm)}
+.pop li:before{content:"✓  ";color:var(--tan);font-weight:700}
+.cta{display:block;text-align:center;text-decoration:none;background:var(--ink);color:var(--bg);font-weight:700;border-radius:40px;padding:16px 24px;margin-top:10px}
+.cta.alt{background:var(--card);color:var(--ink)}
+.prompt{white-space:pre-wrap;background:#fff;border:1.5px dashed var(--warm);border-radius:16px;padding:16px;font-size:15px;line-height:1.45;max-height:220px;overflow:auto;margin-top:10px}
+.close{position:sticky;top:0;float:right;background:var(--card);border-radius:50%;width:44px;height:44px;padding:0;font-size:22px}
+@media(max-width:520px){h1{font-size:40px}h2{font-size:30px}.card{padding:24px 18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">Studio Valentina · Clase</div>
+  <h1>Arma tu página <em>mientras aprendes</em></h1>
+  <p class="lead">Llena cada parte cuando la explique en la clase. Al final te digo qué tipo de página te conviene y qué te falta para que te encuentren.</p>
+
+  <div class="steps"><i class="on"></i><i></i><i></i><i></i></div>
+
+  <form class="card" id="f" novalidate>
+    <!-- 1 -->
+    <section class="step on" data-step="0">
+      <div class="part">Parte 1 · Tus datos</div>
+      <h2>¿Quién eres?</h2>
+      <label class="q">Tu nombre<input type="text" name="nombre" autocomplete="name" required></label>
+      <label class="q">Nombre de tu empresa<input type="text" name="empresa" required></label>
+      <label class="q">Ciudad y estado donde trabajas<small>Ej.: Atlanta, Georgia</small><input type="text" name="ciudad" required></label>
+      <label class="q">Tu WhatsApp<small>Con código de país. Ej.: +1 404 000 0000</small><input type="tel" name="whatsapp" autocomplete="tel" required></label>
+      <label class="q">Tu correo<input type="email" name="correo" autocomplete="email" required></label>
+      <div class="hp" aria-hidden="true"><label>Sitio web<input type="text" name="sitio" tabindex="-1" autocomplete="off"></label></div>
+    </section>
+
+    <!-- 2 -->
+    <section class="step" data-step="1">
+      <div class="part">Parte 1 · Las bases</div>
+      <h2>¿Qué haces?</h2>
+      <label class="q">Qué haces, en una frase<small>Ej.: Construimos casas nuevas y remodelaciones</small><input type="text" name="frase" required></label>
+      <div class="q" style="font-weight:500;margin:22px 0 8px">Tus servicios <small style="display:block;font-weight:400;color:var(--mid);font-size:16px">Toca todos los que hagas</small></div>
+      <div class="chips" id="serv">
+        <label><input type="checkbox" name="servicios" value="Casas nuevas"><span>Casas nuevas</span></label>
+        <label><input type="checkbox" name="servicios" value="Remodelaciones"><span>Remodelaciones</span></label>
+        <label><input type="checkbox" name="servicios" value="Cocinas"><span>Cocinas</span></label>
+        <label><input type="checkbox" name="servicios" value="Baños"><span>Baños</span></label>
+        <label><input type="checkbox" name="servicios" value="Techos"><span>Techos</span></label>
+        <label><input type="checkbox" name="servicios" value="Pisos"><span>Pisos</span></label>
+        <label><input type="checkbox" name="servicios" value="Concreto y pavimentos"><span>Concreto y pavimentos</span></label>
+        <label><input type="checkbox" name="servicios" value="Proyectos comerciales"><span>Comercial</span></label>
+      </div>
+      <label class="q">¿Otro servicio?<input type="text" name="otro"></label>
+      <label class="q">Años de experiencia<input type="text" name="anos" inputmode="numeric"></label>
+    </section>
+
+    <!-- 3 -->
+    <section class="step" data-step="2">
+      <div class="part">Parte 1 · Tu página</div>
+      <h2>¿Cómo es tu negocio hoy?</h2>
+      <div class="q" style="font-weight:500;margin:6px 0 8px">¿Cuántos proyectos terminados puedes mostrar?</div>
+      <div class="chips">
+        <label><input type="radio" name="proyectos" value="0-3" required><span>0 a 3</span></label>
+        <label><input type="radio" name="proyectos" value="4-10"><span>4 a 10</span></label>
+        <label><input type="radio" name="proyectos" value="10+"><span>Más de 10</span></label>
+      </div>
+      <div class="q" style="font-weight:500;margin:22px 0 8px">¿Cuántos mensajes de clientes recibes por semana?</div>
+      <div class="chips">
+        <label><input type="radio" name="mensajes" value="pocos" required><span>Pocos</span></label>
+        <label><input type="radio" name="mensajes" value="varios"><span>Varios</span></label>
+        <label><input type="radio" name="mensajes" value="muchos"><span>Muchos, no doy abasto</span></label>
+      </div>
+      <div class="q" style="font-weight:500;margin:22px 0 8px">¿A quién quieres atraer?</div>
+      <div class="chips">
+        <label><input type="radio" name="publico" value="vecinos" required><span>Clientes de mi zona</span></label>
+        <label><input type="radio" name="publico" value="empresas"><span>Empresas y proyectos grandes</span></label>
+        <label><input type="radio" name="publico" value="premium"><span>Clientes premium e inversionistas</span></label>
+      </div>
+      <div class="q" style="font-weight:500;margin:22px 0 8px">¿Te gustaría que tu página haga esto por ti?</div>
+      <label class="check"><input type="checkbox" name="extra" value="equipo"><span>Mostrar a mi equipo y su experiencia</span></label>
+      <label class="check"><input type="checkbox" name="extra" value="agenda"><span>Agendar citas sola</span></label>
+      <label class="check"><input type="checkbox" name="extra" value="pagos"><span>Cobrar anticipos en línea</span></label>
+      <label class="check"><input type="checkbox" name="extra" value="3d"><span>Mostrar las casas en 3D</span></label>
+      <label class="check"><input type="checkbox" name="extra" value="portal"><span>Un portal privado para mis clientes</span></label>
+      <div class="q" style="font-weight:500;margin:22px 0 8px">Idioma de tu página</div>
+      <div class="chips">
+        <label><input type="radio" name="idioma" value="español" required><span>Español</span></label>
+        <label><input type="radio" name="idioma" value="inglés"><span>Inglés</span></label>
+        <label><input type="radio" name="idioma" value="inglés y español"><span>Los dos</span></label>
+      </div>
+    </section>
+
+    <!-- 4 -->
+    <section class="step" data-step="3">
+      <div class="part">Partes 2 y 3 · Google y la IA</div>
+      <h2>¿Qué ya tienes?</h2>
+      <p class="lead" style="font-size:18px">Marca lo que ya hiciste. Lo que falte es tu tarea de hoy.</p>
+      <label class="check"><input type="checkbox" name="tengo" value="pagina"><span>Ya tengo una página web</span></label>
+      <label class="check"><input type="checkbox" name="tengo" value="google"><span>Ya tengo Perfil de Empresa de Google</span></label>
+      <label class="check"><input type="checkbox" name="tengo" value="resenas"><span>Tengo 3 o más reseñas en Google</span></label>
+      <label class="check"><input type="checkbox" name="tengo" value="bing"><span>Ya estoy en Bing Places</span></label>
+      <label class="check"><input type="checkbox" name="tengo" value="ia"><span>Ya salgo cuando pregunto a ChatGPT por constructoras en mi ciudad</span></label>
+      <p class="privacy">Al tocar “Ver mi resultado” envías estos datos a Studio Valentina para darte tu recomendación y contactarte sobre tu página. No los compartimos con nadie.</p>
+    </section>
+
+    <div class="err" id="err"></div>
+    <div class="nav">
+      <button type="button" class="back" id="back" style="display:none">Atrás</button>
+      <button type="button" class="next" id="next">Siguiente</button>
+    </div>
+  </form>
+</div>
+
+<div class="overlay" id="ov" role="dialog" aria-modal="true" aria-labelledby="ptitle">
+  <div class="pop">
+    <button class="close" id="x" aria-label="Cerrar">×</button>
+    <div class="brand" id="ptitle">La mejor página para ti</div>
+    <div class="plan" id="pplan"></div>
+    <div class="price" id="pprice"></div>
+    <p id="pwhy" style="color:var(--body)"></p>
+    <ul id="plist"></ul>
+    <div id="todo" style="background:#fff;border-radius:18px;padding:18px 20px;margin:4px 0 18px"></div>
+    <a class="cta" id="pwa" target="_blank" rel="noopener">Quiero que me la hagan</a>
+    <a class="cta alt" id="pplanes" target="_blank" rel="noopener" style="display:none">Ver los 4 planes</a>
+  </div>
+</div>
+
+<script>
+const PLANES = {
+  "Básica":      { price:"$690 USD",   why:"Necesitas que te encuentren y te contacten. Una página clara y rápida es justo lo que te sirve hoy.",
+                   list:["Te encuentran en Google","Muestras qué haces y cómo trabajas","Te piden visita desde el celular"] },
+  "Profesional": { price:"$1,220 USD", why:"Ya tienes obras y un equipo que mostrar. Tu página debe enseñar todo tu trabajo para que te escojan por confianza.",
+                   list:["Todo tu portafolio organizado","Tu equipo y su experiencia","Cotización que llega lista a WhatsApp"] },
+  "Plus":        { price:"$2,105 USD", why:"Recibes muchos mensajes. Tu página puede explicar, agendar y cobrar por ti mientras trabajas.",
+                   list:["Cada servicio explicado con video","Gráficos 3D de la casa","Agenda de citas automática","Paquetes y pagos en línea"] },
+  "Pro":         { price:"$2,653 USD", why:"Quieres atraer clientes grandes e inversionistas. Ellos compran confianza, y esta página la transmite.",
+                   list:["Recorridos y modelos 3D de tu obra","Tu obra, semana a semana","Asistente virtual y portal privado","Inglés y español, listo para Google"] }
+};
+const f = document.getElementById('f');
+const steps = [...document.querySelectorAll('.step')];
+const bars = [...document.querySelectorAll('.steps i')];
+let cur = 0;
+const T0 = Date.now();
+const val = n => (f.elements[n] && f.elements[n].value || '').trim();
+const all = n => [...f.querySelectorAll(`[name="${n}"]:checked`)].map(i => i.value);
+const radio = n => (f.querySelector(`[name="${n}"]:checked`) || {}).value || '';
+
+function show(i){
+  steps.forEach((s,k)=>s.classList.toggle('on',k===i));
+  bars.forEach((b,k)=>b.classList.toggle('on',k<=i));
+  document.getElementById('back').style.display = i ? '' : 'none';
+  document.getElementById('next').textContent = i === steps.length-1 ? 'Ver mi resultado' : 'Siguiente';
+  document.getElementById('err').textContent = '';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function valid(i){
+  const s = steps[i];
+  for (const el of s.querySelectorAll('input[required]')) {
+    if (el.type === 'radio') { if (!radio(el.name)) return 'Elige una opción en cada pregunta.'; }
+    else if (!el.value.trim()) { el.focus(); return 'Falta llenar: ' + el.closest('label').firstChild.textContent.trim(); }
+    if (el.type === 'email' && !/^\S+@\S+\.\S+$/.test(el.value)) return 'Revisa tu correo.';
+  }
+  return '';
+}
+document.getElementById('back').onclick = () => { if (cur) show(--cur); };
+document.getElementById('next').onclick = () => {
+  const e = valid(cur); if (e) { document.getElementById('err').textContent = e; return; }
+  if (cur < steps.length-1) show(++cur); else finish();
+};
+
+function recomendar(d){
+  const x = d.extra;
+  if (d.publico === 'premium' || x.includes('portal')) return 'Pro';
+  if (d.mensajes === 'muchos' || x.includes('agenda') || x.includes('pagos') || x.includes('3d')) return 'Plus';
+  if (d.publico === 'empresas' || d.proyectos !== '0-3' || x.includes('equipo')) return 'Profesional';
+  return 'Básica';
+}
+function prompt(d){
+  const serv = [...d.servicios, d.otro].filter(Boolean).join(', ') || d.frase;
+  const lang = d.idioma === 'inglés y español' ? 'inglés y español, con un botón para cambiar de idioma' : d.idioma;
+  return `Crea una página web de una sola página para mi empresa de construcción.
+
+Datos:
+- Nombre de la empresa: ${d.empresa}
+- Ciudad y zona donde trabajo: ${d.ciudad}
+- Qué hago, en una frase: ${d.frase}
+- Servicios: ${serv}
+- Años de experiencia: ${d.anos || '—'}
+- WhatsApp: ${d.whatsapp}
+- Correo: ${d.correo}
+
+Secciones, en este orden:
+1. Portada con el nombre, la frase de qué hago y la ciudad, y un botón grande "Escríbeme por WhatsApp".
+2. Servicios en tarjetas, con una línea que explique cada uno.
+3. Galería con 6 fotos de proyectos (deja espacios para que yo suba mis fotos).
+4. Cómo trabajo, en 4 pasos sencillos.
+5. Opiniones de clientes (3 espacios para llenar).
+6. Contacto con WhatsApp, correo, ciudad y un formulario corto (nombre, teléfono, qué necesita).
+
+Estilo: limpio, profesional y fácil de leer, con letra grande. Que se vea bien en el celular.
+Idioma: ${lang}.
+En el título de la página y en el primer párrafo escribe claramente: "${d.frase} en ${d.ciudad}", para que Google y la inteligencia artificial entiendan quién soy y dónde trabajo.`;
+}
+function finish(){
+  const d = {
+    fecha: new Date().toISOString(), nombre: val('nombre'), empresa: val('empresa'), ciudad: val('ciudad'),
+    whatsapp: val('whatsapp'), correo: val('correo'), frase: val('frase'), servicios: all('servicios'),
+    otro: val('otro'), anos: val('anos'), proyectos: radio('proyectos'), mensajes: radio('mensajes'),
+    publico: radio('publico'), extra: all('extra'), idioma: radio('idioma'), tengo: all('tengo')
+  };
+  d.plan = recomendar(d);
+  if (CONFIG.SHEET_URL) {
+    fetch(CONFIG.SHEET_URL, { method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body: JSON.stringify({...d, hp: val('sitio'), t: Math.round((Date.now()-T0)/1000), servicios:d.servicios.join(', '), extra:d.extra.join(', '), tengo:d.tengo.join(', ')}) }).catch(()=>{});
+  }
+  const p = PLANES[d.plan];
+  document.getElementById('pplan').textContent = 'Plan ' + d.plan;
+  document.getElementById('pprice').textContent = p.price;
+  document.getElementById('pwhy').textContent = p.why;
+  const ul = document.getElementById('plist'); ul.textContent = '';
+  p.list.forEach(t => { const li = document.createElement('li'); li.textContent = t; ul.appendChild(li); });
+  const msg = `Hola Valentina, soy ${d.nombre} de ${d.empresa} (${d.ciudad}). Vi la clase y me interesa el Plan ${d.plan}.`;
+  document.getElementById('pwa').href = 'https://wa.me/' + CONFIG.WHATSAPP + '?text=' + encodeURIComponent(msg);
+  if (CONFIG.PLANES_URL) { const a = document.getElementById('pplanes'); a.href = CONFIG.PLANES_URL; a.style.display = 'block'; }
+  const checks = [['pagina','Una página web'],['google','Perfil de Empresa de Google'],['resenas','3 o más reseñas'],['bing','Estar en Bing Places'],['ia','Salir cuando le preguntan a la IA']];
+  const faltan = checks.filter(([k]) => !d.tengo.includes(k));
+  const todo = document.getElementById('todo'); todo.textContent = '';
+  const h = document.createElement('div'); h.style.fontWeight = '700';
+  h.textContent = faltan.length ? `Hoy te faltan ${faltan.length} de 5 cosas para que te encuentren:` : '¡Ya tienes lo básico! Ahora toca destacar.';
+  todo.appendChild(h);
+  faltan.forEach(([,t]) => { const p = document.createElement('div'); p.textContent = '✗  ' + t; p.style.cssText = 'padding:6px 0;color:#a23b2a'; todo.appendChild(p); });
+  document.getElementById('ov').classList.add('on');
+}
+document.getElementById('x').onclick = () => document.getElementById('ov').classList.remove('on');
+
+</script>
+</body>
+</html>
