@@ -97,7 +97,7 @@ input,select,textarea,label{font-family:var(--font-primary);}
 }
 
 /* ── FLOATING CTA ── */
-.float-cta{position:fixed;bottom:28px;right:28px;z-index:998;
+.float-cta{position:fixed;bottom:calc(28px + env(safe-area-inset-bottom, 0px));right:calc(28px + env(safe-area-inset-right, 0px));z-index:998;
   background:var(--accent);color:var(--white);padding:12px 20px;border-radius:100px;
   font-family:var(--font-primary);font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;
   display:flex;align-items:center;gap:8px;box-shadow:0 8px 32px rgba(157,135,115,0.35);
