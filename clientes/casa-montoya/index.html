@@ -129,19 +129,17 @@ button:active,.pill:active,.pill-btn:active,.pill-dark:active,.pill-ghost:active
   </header>
 
   <div class="viewer">
-    <model-viewer id="mv" src="modelo.glb?v=14" alt="Modelo 3D de la pérgola de la terraza"
+    <model-viewer id="mv" src="modelo.glb?v=15" alt="Modelo 3D de la pérgola de la terraza"
       camera-controls touch-action="pan-y" auto-rotate auto-rotate-delay="4000" rotation-per-second="12deg"
       shadow-intensity="1" shadow-softness="0.8" exposure="1.05" environment-image="neutral"
       camera-orbit="35deg 58deg 34m" min-camera-orbit="auto auto 3m" max-camera-orbit="auto 92deg 70m"
       field-of-view="35deg" interaction-prompt="auto" ar ar-modes="webxr scene-viewer quick-look"></model-viewer>
     <div class="load" id="load">Cargando modelo 3D…</div>
   </div>
-  <div class="views" role="group" aria-label="Vistas">
-    <button data-o="35deg 58deg 34m" data-t="auto auto auto" aria-pressed="true">Aérea</button>
-    <button data-o="0deg 82deg 30m" data-t="auto 2m auto">Fachada sur</button>
-    <button data-o="-90deg 80deg 30m" data-t="auto 2m auto">Costado oeste</button>
-    <button data-o="200deg 70deg 9m" data-t="auto 1.6m auto">Bajo la pérgola</button>
-    <button data-o="0deg 0deg 125m" data-t="10.6m 3m -10.4m" data-f="11deg">Planta</button>
+  <div class="views" role="group" aria-label="Qué mostrar">
+    <button data-m="modelo.glb?v=15" aria-pressed="true">Todo</button>
+    <button data-m="modelo_estructura.glb?v=15">Estructura</button>
+    <button data-m="modelo_arquitectura.glb?v=15">Arquitectura</button>
   </div>
   <div class="slide">
     <button id="slideBtn" aria-pressed="false">Abrir cubiertas corredizas</button>
@@ -197,13 +195,13 @@ button:active,.pill:active,.pill-btn:active,.pill-dark:active,.pill-ghost:active
   const btns = [...document.querySelectorAll('.views button')];
   btns.forEach(b => b.addEventListener('click', () => {
     btns.forEach(x => x.setAttribute('aria-pressed', x === b));
-    mv.autoRotate = false; mv.fieldOfView = b.dataset.f || '35deg'; mv.cameraOrbit = b.dataset.o; mv.cameraTarget = b.dataset.t;
+    if (mv.getAttribute('src') !== b.dataset.m) { const o = mv.getCameraOrbit(), t = mv.getCameraTarget(); load.style.opacity = 1; mv.src = b.dataset.m; mv.addEventListener('load', () => { mv.cameraOrbit = `${o.theta}rad ${o.phi}rad ${o.radius}m`; mv.cameraTarget = `${t.x}m ${t.y}m ${t.z}m`; }, {once: true}); }
   }));
   const T = 3, sBtn = document.getElementById('slideBtn'), sRange = document.getElementById('slideRange');
   let tAct = 0, raf = 0, ready = false;
   const seek = t => { tAct = Math.max(0, Math.min(T, t)); if (ready) mv.currentTime = Math.min(tAct, T - 0.01); sRange.value = Math.round(tAct / T * 100);
     const open = tAct > T / 2; sBtn.textContent = open ? 'Cerrar cubiertas corredizas' : 'Abrir cubiertas corredizas'; sBtn.setAttribute('aria-pressed', open); };
-  mv.addEventListener('load', () => { if (mv.availableAnimations.includes('Corredizas')) { mv.animationName = 'Corredizas'; mv.play(); requestAnimationFrame(() => { mv.pause(); ready = true; seek(tAct); }); } else { sBtn.parentElement.hidden = true; } });
+  mv.addEventListener('load', () => { if (mv.availableAnimations.includes('Corredizas')) { sBtn.parentElement.hidden = false; tAct = 0; mv.animationName = 'Corredizas'; mv.play(); requestAnimationFrame(() => { mv.pause(); ready = true; seek(tAct); }); } else { sBtn.parentElement.hidden = true; } });
   const tween = to => { cancelAnimationFrame(raf); const from = tAct, t0 = performance.now(), dur = Math.abs(to - from) * 1000;
     const tick = now => { const k = dur ? Math.min(1, (now - t0) / dur) : 1; seek(from + (to - from) * k); if (k < 1) raf = requestAnimationFrame(tick); }; raf = requestAnimationFrame(tick); };
   sBtn.addEventListener('click', () => { mv.autoRotate = false; tween(tAct > T / 2 ? 0 : T); });
