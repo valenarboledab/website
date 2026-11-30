@@ -44,6 +44,10 @@ section{padding:clamp(28px,4vw,56px) 0 0}
 .doc{display:flex;flex-wrap:wrap;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:20px}
 .doc p{margin:0;flex:1 1 280px;color:var(--mute)}
 footer{margin-top:clamp(40px,5vw,72px);padding:24px 0 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+.slide{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin:14px 0 4px}
+.slide label{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:14px}
+.slide input{width:180px;accent-color:#b08d57}
+.slide [aria-pressed=true]{background:var(--ink);color:var(--card)}
 .tabs{display:flex;flex-wrap:wrap;gap:8px;padding:18px 0 0}
 .tabs [aria-selected=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
 .files{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
@@ -139,6 +143,11 @@ button:active,.pill:active,.pill-btn:active,.pill-dark:active,.pill-ghost:active
     <button data-o="200deg 70deg 9m" data-t="auto 1.6m auto">Bajo la pérgola</button>
     <button data-o="0deg 0deg 125m" data-t="10.6m 3m -10.4m" data-f="11deg">Planta</button>
   </div>
+  <div class="slide">
+    <button id="slideBtn" aria-pressed="false">Abrir cubiertas corredizas</button>
+    <label>Cerradas <input id="slideRange" type="range" min="0" max="100" value="0" aria-label="Apertura de las cubiertas corredizas"> Abiertas</label>
+  </div>
+  <p class="hint">Las 3 cubiertas corredizas (ejes C–D y D–E al norte, y E–F al sur) se deslizan hacia el oeste sobre la cubierta vecina. El recorrido es ilustrativo.</p>
   <p class="hint">Pellizca para acercar y usa dos dedos para desplazar. En celulares compatibles aparece el botón para verlo en realidad aumentada.</p>
   <p class="hint" style="border-left:3px solid #b08d57;padding:10px 14px;background:rgba(176,141,87,.08)"><b>Importante:</b> el modelo 3D y los renders no fueron hechos por el arquitecto. Fueron generados con inteligencia artificial a partir de los planos, por lo que pueden tener errores o diferencias. Los planos arquitectónicos y estructurales del PDF son los que mandan.</p>
   <p class="hint">Debajo de la terraza se ve en gris la estructura existente de la casa (losa, vigas y columnas) y en tono arena los muros estructurales, modelados de los planos de 2021. La posición de la casa respecto a la pérgola es aproximada y se debe verificar en obra.</p>
@@ -189,6 +198,15 @@ button:active,.pill:active,.pill-btn:active,.pill-dark:active,.pill-ghost:active
     btns.forEach(x => x.setAttribute('aria-pressed', x === b));
     mv.autoRotate = false; mv.fieldOfView = b.dataset.f || '35deg'; mv.cameraOrbit = b.dataset.o; mv.cameraTarget = b.dataset.t;
   }));
+  const T = 3, sBtn = document.getElementById('slideBtn'), sRange = document.getElementById('slideRange');
+  let tAct = 0, raf = 0, ready = false;
+  const seek = t => { tAct = Math.max(0, Math.min(T, t)); if (ready) mv.currentTime = Math.min(tAct, T - 0.01); sRange.value = Math.round(tAct / T * 100);
+    const open = tAct > T / 2; sBtn.textContent = open ? 'Cerrar cubiertas corredizas' : 'Abrir cubiertas corredizas'; sBtn.setAttribute('aria-pressed', open); };
+  mv.addEventListener('load', () => { if (mv.availableAnimations.includes('Corredizas')) { mv.animationName = 'Corredizas'; mv.play(); requestAnimationFrame(() => { mv.pause(); ready = true; seek(tAct); }); } else { sBtn.parentElement.hidden = true; } });
+  const tween = to => { cancelAnimationFrame(raf); const from = tAct, t0 = performance.now(), dur = Math.abs(to - from) * 1000;
+    const tick = now => { const k = dur ? Math.min(1, (now - t0) / dur) : 1; seek(from + (to - from) * k); if (k < 1) raf = requestAnimationFrame(tick); }; raf = requestAnimationFrame(tick); };
+  sBtn.addEventListener('click', () => { mv.autoRotate = false; tween(tAct > T / 2 ? 0 : T); });
+  sRange.addEventListener('input', () => { cancelAnimationFrame(raf); mv.autoRotate = false; seek(sRange.value / 100 * T); });
   const gal = document.getElementById('gal');
   const step = d => gal.scrollBy({left: d * gal.clientWidth * 0.85, behavior: 'smooth'});
   document.getElementById('prev').addEventListener('click', () => step(-1));
