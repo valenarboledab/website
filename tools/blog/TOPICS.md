@@ -6,7 +6,7 @@ Pick the first topic without a date. When published, add the date and slug. Add 
 | # | Topic | Target keyword (EN) | Published |
 |---|-------|---------------------|-----------|
 | 1 | Neuroarchitecture at home: how your space changes how you feel | neuroarchitecture home design | 2026-11-01 · neuroarchitecture-home-design |
-| 2 | Before you build in Georgia: decisions to make before you hire anyone | building a house in Georgia | |
+| 2 | Before you build in Georgia: decisions to make before you hire anyone | building a house in Georgia | 2026-12-01 · building-a-house-in-georgia |
 | 3 | Biophilic design: bringing nature into your home without a renovation | biophilic interior design | |
 | 4 | What an architectural designer does (and when you need one vs. an architect) | architectural designer vs architect | |
 | 5 | 3D renders before you build: why seeing your home first saves money | 3D rendering for home builders | |
