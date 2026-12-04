@@ -55,7 +55,7 @@ button{font:inherit;font-weight:700;font-size:20px;border:0;border-radius:40px;p
 /* popup */
 .overlay{position:fixed;inset:0;background:rgba(39,35,31,.55);display:none;align-items:center;justify-content:center;padding:20px;z-index:10}
 .overlay.on{display:flex}
-.pop{background:var(--bg);border-radius:28px;max-width:640px;width:100%;max-height:92vh;overflow:auto;padding:34px 30px;animation:up .45s cubic-bezier(.2,.9,.3,1.2)}
+.pop{background:var(--bg);border-radius:28px;max-width:640px;width:100%;max-height:92vh;max-height:92dvh;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:34px 30px;animation:up .45s cubic-bezier(.2,.9,.3,1.2)}
 @keyframes up{from{transform:translateY(40px) scale(.96);opacity:0}to{transform:none;opacity:1}}
 .pop .plan{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:64px;line-height:1;color:var(--brown);margin:8px 0 4px}
 .pop .price{font-family:'Cormorant Garamond',serif;font-size:32px;margin-bottom:16px}
@@ -65,7 +65,20 @@ button{font:inherit;font-weight:700;font-size:20px;border:0;border-radius:40px;p
 .cta{display:block;text-align:center;text-decoration:none;background:var(--ink);color:var(--bg);font-weight:700;border-radius:40px;padding:16px 24px;margin-top:10px}
 .cta.alt{background:var(--card);color:var(--ink)}
 .prompt{white-space:pre-wrap;background:#fff;border:1.5px dashed var(--warm);border-radius:16px;padding:16px;font-size:15px;line-height:1.45;max-height:220px;overflow:auto;margin-top:10px}
-.close{position:sticky;top:0;float:right;background:var(--card);border-radius:50%;width:44px;height:44px;padding:0;font-size:22px}
+.close{position:sticky;top:0;float:right;background:var(--card);color:var(--ink);border-radius:50%;width:44px;height:44px;padding:0;font-size:22px;line-height:1;margin:-6px -6px 0 12px;z-index:1}
+body.lock{overflow:hidden}
+/* celular: el popup sale como hoja desde abajo y cabe en la pantalla */
+@media(max-width:600px){
+.overlay{align-items:flex-end;padding:0}
+.pop{border-radius:24px 24px 0 0;max-height:90vh;max-height:90dvh;padding:26px 22px calc(24px + env(safe-area-inset-bottom,0px));font-size:17px}
+.pop .brand{font-size:12px;letter-spacing:3px}
+.pop .plan{font-size:48px}
+.pop .price{font-size:26px;margin-bottom:10px}
+.pop li{padding:8px 0}
+.pop #todo{padding:14px 16px!important;font-size:16px}
+.pop .cta{padding:14px 20px;font-size:17px}
+.close{width:38px;height:38px;font-size:20px}
+}
 @media(max-width:520px){h1{font-size:40px}h2{font-size:30px}.card{padding:24px 18px}}
 </style>
 <style id="emil-touch">
@@ -93,14 +106,14 @@ button:active,.pill:active,.pill-btn:active,.pill-dark:active,.pill-ghost:active
 <div class="wrap">
   <div class="brand">Studio Valentina · Clase</div>
   <h1>Arma tu página <em>mientras aprendes</em></h1>
-  <p class="lead">Llena cada parte cuando la explique en la clase. Al final te digo qué tipo de página te conviene y qué te falta para que te encuentren.</p>
+  <p class="lead">Ya viste las 4 páginas de la clase. Responde en 2 minutos y te digo cuál de los 4 planes te conviene y qué te falta para que te encuentren.</p>
 
   <div class="steps"><i class="on"></i><i></i><i></i><i></i></div>
 
   <form class="card" id="f" novalidate>
     <!-- 1 -->
     <section class="step on" data-step="0">
-      <div class="part">Parte 1 · Tus datos</div>
+      <div class="part">Paso 1 de 4 · Tus datos</div>
       <h2>¿Quién eres?</h2>
       <label class="q">Tu nombre<input type="text" name="nombre" autocomplete="name" required></label>
       <label class="q">Nombre de tu empresa<input type="text" name="empresa" required></label>
@@ -112,7 +125,7 @@ button:active,.pill:active,.pill-btn:active,.pill-dark:active,.pill-ghost:active
 
     <!-- 2 -->
     <section class="step" data-step="1">
-      <div class="part">Parte 1 · Las bases</div>
+      <div class="part">Paso 2 de 4 · Tu empresa</div>
       <h2>¿Qué haces?</h2>
       <label class="q">Qué haces, en una frase<small>Ej.: Construimos casas nuevas y remodelaciones</small><input type="text" name="frase" required></label>
       <div class="q" style="font-weight:500;margin:22px 0 8px">Tus servicios <small style="display:block;font-weight:400;color:var(--mid);font-size:16px">Toca todos los que hagas</small></div>
@@ -132,32 +145,20 @@ button:active,.pill:active,.pill-btn:active,.pill-dark:active,.pill-ghost:active
 
     <!-- 3 -->
     <section class="step" data-step="2">
-      <div class="part">Parte 1 · Tu página</div>
-      <h2>¿Cómo es tu negocio hoy?</h2>
-      <div class="q" style="font-weight:500;margin:6px 0 8px">¿Cuántos proyectos terminados puedes mostrar?</div>
-      <div class="chips">
-        <label><input type="radio" name="proyectos" value="0-3" required><span>0 a 3</span></label>
-        <label><input type="radio" name="proyectos" value="4-10"><span>4 a 10</span></label>
-        <label><input type="radio" name="proyectos" value="10+"><span>Más de 10</span></label>
-      </div>
-      <div class="q" style="font-weight:500;margin:22px 0 8px">¿Cuántos mensajes de clientes recibes por semana?</div>
-      <div class="chips">
-        <label><input type="radio" name="mensajes" value="pocos" required><span>Pocos</span></label>
-        <label><input type="radio" name="mensajes" value="varios"><span>Varios</span></label>
-        <label><input type="radio" name="mensajes" value="muchos"><span>Muchos, no doy abasto</span></label>
-      </div>
-      <div class="q" style="font-weight:500;margin:22px 0 8px">¿A quién quieres atraer?</div>
-      <div class="chips">
-        <label><input type="radio" name="publico" value="vecinos" required><span>Clientes de mi zona</span></label>
-        <label><input type="radio" name="publico" value="empresas"><span>Empresas y proyectos grandes</span></label>
-        <label><input type="radio" name="publico" value="premium"><span>Clientes premium e inversionistas</span></label>
-      </div>
-      <div class="q" style="font-weight:500;margin:22px 0 8px">¿Te gustaría que tu página haga esto por ti?</div>
-      <label class="check"><input type="checkbox" name="extra" value="equipo"><span>Mostrar a mi equipo y su experiencia</span></label>
-      <label class="check"><input type="checkbox" name="extra" value="agenda"><span>Agendar citas sola</span></label>
-      <label class="check"><input type="checkbox" name="extra" value="pagos"><span>Cobrar anticipos en línea</span></label>
-      <label class="check"><input type="checkbox" name="extra" value="3d"><span>Mostrar las casas en 3D</span></label>
-      <label class="check"><input type="checkbox" name="extra" value="portal"><span>Un portal privado para mis clientes</span></label>
+      <div class="part">Paso 3 de 4 · Tu página</div>
+      <h2>¿Qué necesitas que haga tu página?</h2>
+      <p class="lead" style="font-size:18px">Marca solo lo que de verdad usarías. Te digo el plan que lo trae todo, sin pagar de más.</p>
+      <label class="check"><input type="checkbox" name="quiero" value="contacto"><span>Que me escriban por WhatsApp o un formulario</span></label>
+      <label class="check"><input type="checkbox" name="quiero" value="calculadora"><span>Un video en la portada y una calculadora de precio</span></label>
+      <label class="check"><input type="checkbox" name="quiero" value="secciones"><span>Varias secciones: servicios, mi equipo y quiénes somos</span></label>
+      <label class="check"><input type="checkbox" name="quiero" value="portafolio"><span>Mostrar mis proyectos con cifras (área, tiempo, costo)</span></label>
+      <label class="check"><input type="checkbox" name="quiero" value="servicios-video"><span>Explicar cada servicio con imágenes y video</span></label>
+      <label class="check"><input type="checkbox" name="quiero" value="paquetes"><span>Paquetes con precio y preguntas frecuentes</span></label>
+      <label class="check"><input type="checkbox" name="quiero" value="agenda"><span>Que los clientes agenden citas y paguen en línea</span></label>
+      <label class="check"><input type="checkbox" name="quiero" value="asistente"><span>Un asistente con IA que responda mi WhatsApp</span></label>
+      <label class="check"><input type="checkbox" name="quiero" value="3d"><span>Portada inmersiva y visor 3D / 360 de mis casas</span></label>
+      <label class="check"><input type="checkbox" name="quiero" value="inversionistas"><span>Botón a un portal de inversionistas y descargables</span></label>
+      <p style="font-size:14px;color:var(--mid);margin-top:12px">El modelado 3D, los renders y los videos se cotizan aparte.</p>
       <div class="q" style="font-weight:500;margin:22px 0 8px">Idioma de tu página</div>
       <div class="chips">
         <label><input type="radio" name="idioma" value="español" required><span>Español</span></label>
@@ -168,15 +169,15 @@ button:active,.pill:active,.pill-btn:active,.pill-dark:active,.pill-ghost:active
 
     <!-- 4 -->
     <section class="step" data-step="3">
-      <div class="part">Partes 2 y 3 · Google y la IA</div>
+      <div class="part">Paso 4 de 4 · Google y la IA</div>
       <h2>¿Qué ya tienes?</h2>
-      <p class="lead" style="font-size:18px">Marca lo que ya hiciste. Lo que falte es tu tarea de hoy.</p>
-      <label class="check"><input type="checkbox" name="tengo" value="pagina"><span>Ya tengo una página web</span></label>
+      <p class="lead" style="font-size:18px">Marca lo que ya tienes. Con lo que falte, tus clientes no te encuentran.</p>
+      <label class="check"><input type="checkbox" name="tengo" value="pagina"><span>Ya tengo mi página publicada (la de la clase cuenta)</span></label>
       <label class="check"><input type="checkbox" name="tengo" value="google"><span>Ya tengo Perfil de Empresa de Google</span></label>
       <label class="check"><input type="checkbox" name="tengo" value="resenas"><span>Tengo 3 o más reseñas en Google</span></label>
       <label class="check"><input type="checkbox" name="tengo" value="bing"><span>Ya estoy en Bing Places</span></label>
       <label class="check"><input type="checkbox" name="tengo" value="ia"><span>Ya salgo cuando pregunto a ChatGPT por constructoras en mi ciudad</span></label>
-      <p class="privacy">Al tocar “Ver mi resultado” envías estos datos a Studio Valentina para darte tu recomendación y contactarte sobre tu página. No los compartimos con nadie.</p>
+      <p class="privacy">Al tocar “Ver mi resultado” envías estos datos a Studio Valentina y a Territorio para darte tu recomendación y contactarte sobre tu página. No los compartimos con nadie más.</p>
     </section>
 
     <div class="err" id="err"></div>
@@ -195,6 +196,7 @@ button:active,.pill:active,.pill-btn:active,.pill-dark:active,.pill-ghost:active
     <div class="price" id="pprice"></div>
     <p id="pwhy" style="color:var(--body)"></p>
     <ul id="plist"></ul>
+    <p style="font-size:13px;color:var(--mid);margin:-12px 0 16px">*Modelado 3D, renders y videos se cotizan aparte.</p>
     <div id="todo" style="background:#fff;border-radius:18px;padding:18px 20px;margin:4px 0 18px"></div>
     <a class="cta" id="pwa" target="_blank" rel="noopener">Quiero que me la hagan</a>
     <a class="cta alt" id="pplanes" target="_blank" rel="noopener" style="display:none">Ver los 4 planes</a>
@@ -203,15 +205,18 @@ button:active,.pill:active,.pill-btn:active,.pill-dark:active,.pill-ghost:active
 
 <script>
 const PLANES = {
-  "Básica":      { price:"$690 USD",   why:"Necesitas que te encuentren y te contacten. Una página clara y rápida es justo lo que te sirve hoy.",
-                   list:["Te encuentran en Google","Muestras qué haces y cómo trabajas","Te piden visita desde el celular"] },
-  "Profesional": { price:"$1,220 USD", why:"Ya tienes obras y un equipo que mostrar. Tu página debe enseñar todo tu trabajo para que te escojan por confianza.",
-                   list:["Todo tu portafolio organizado","Tu equipo y su experiencia","Cotización que llega lista a WhatsApp"] },
-  "Plus":        { price:"$2,105 USD", why:"Recibes muchos mensajes. Tu página puede explicar, agendar y cobrar por ti mientras trabajas.",
-                   list:["Cada servicio explicado con video","Gráficos 3D de la casa","Agenda de citas automática","Paquetes y pagos en línea"] },
-  "Pro":         { price:"$2,653 USD", why:"Quieres atraer clientes grandes e inversionistas. Ellos compran confianza, y esta página la transmite.",
-                   list:["Recorridos y modelos 3D de tu obra","Tu obra, semana a semana","Asistente virtual y portal privado","Inglés y español, listo para Google"] }
+  "Básica":      { price:"$690 USD", why:"Lo que necesitas es que te encuentren y te escriban. Esta página lo hace sin pagar por lo que no vas a usar.",
+                   list:["Apareces en Google","WhatsApp y formulario de contacto","Video de portada y calculadora de precio"] },
+  "Profesional": { price:"$1,220 USD", why:"Quieres mostrar tu trabajo y tu equipo para que te escojan por confianza.",
+                   list:["Todo lo de la Básica","Varias secciones: servicios, equipo y nosotros","Portafolio de proyectos con cifras"] },
+  "Plus":        { price:"$2,105 USD", why:"Quieres que tu página explique, agende y cobre por ti mientras trabajas.",
+                   list:["Todo lo de la Profesional","Servicios explicados con imágenes y video*","Paquetes con precio y preguntas frecuentes","Agenda y pagos en línea"] },
+  "Pro":         { price:"$2,653 USD", why:"Quieres la experiencia completa: un asistente que responde por ti, tus casas en 3D y un espacio para inversionistas.",
+                   list:["Todo lo de la Plus","Asistente de WhatsApp con IA","Portada inmersiva y visor 3D / 360 interactivo*","Botón a portal de inversionistas y descargables"] }
 };
+// Qué plan trae cada cosa (igual que la tabla de la clase 4)
+const NIVEL = {contacto:0, calculadora:0, secciones:1, portafolio:1, 'servicios-video':2, paquetes:2, agenda:2, asistente:3, '3d':3, inversionistas:3};
+const ORDEN = ["Básica","Profesional","Plus","Pro"];
 const f = document.getElementById('f');
 const steps = [...document.querySelectorAll('.step')];
 const bars = [...document.querySelectorAll('.steps i')];
@@ -245,11 +250,8 @@ document.getElementById('next').onclick = () => {
 };
 
 function recomendar(d){
-  const x = d.extra;
-  if (d.publico === 'premium' || x.includes('portal')) return 'Pro';
-  if (d.mensajes === 'muchos' || x.includes('agenda') || x.includes('pagos') || x.includes('3d')) return 'Plus';
-  if (d.publico === 'empresas' || d.proyectos !== '0-3' || x.includes('equipo')) return 'Profesional';
-  return 'Básica';
+  // El plan más sencillo que trae todo lo que marcó
+  return ORDEN[Math.max(0, ...d.quiero.map(x => NIVEL[x] ?? 0))];
 }
 function prompt(d){
   const serv = [...d.servicios, d.otro].filter(Boolean).join(', ') || d.frase;
@@ -281,13 +283,12 @@ function finish(){
   const d = {
     fecha: new Date().toISOString(), nombre: val('nombre'), empresa: val('empresa'), ciudad: val('ciudad'),
     whatsapp: val('whatsapp'), correo: val('correo'), frase: val('frase'), servicios: all('servicios'),
-    otro: val('otro'), anos: val('anos'), proyectos: radio('proyectos'), mensajes: radio('mensajes'),
-    publico: radio('publico'), extra: all('extra'), idioma: radio('idioma'), tengo: all('tengo')
+    otro: val('otro'), anos: val('anos'), quiero: all('quiero'), idioma: radio('idioma'), tengo: all('tengo')
   };
   d.plan = recomendar(d);
   if (CONFIG.SHEET_URL) {
     fetch(CONFIG.SHEET_URL, { method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'},
-      body: JSON.stringify({...d, hp: val('sitio'), t: Math.round((Date.now()-T0)/1000), servicios:d.servicios.join(', '), extra:d.extra.join(', '), tengo:d.tengo.join(', ')}) }).catch(()=>{});
+      body: JSON.stringify({...d, hp: val('sitio'), t: Math.round((Date.now()-T0)/1000), servicios:d.servicios.join(', '), quiero:d.quiero.join(', '), tengo:d.tengo.join(', ')}) }).catch(()=>{});
   }
   const p = PLANES[d.plan];
   document.getElementById('pplan').textContent = 'Plan ' + d.plan;
@@ -305,9 +306,9 @@ function finish(){
   h.textContent = faltan.length ? `Hoy te faltan ${faltan.length} de 5 cosas para que te encuentren:` : '¡Ya tienes lo básico! Ahora toca destacar.';
   todo.appendChild(h);
   faltan.forEach(([,t]) => { const p = document.createElement('div'); p.textContent = '✗  ' + t; p.style.cssText = 'padding:6px 0;color:#a23b2a'; todo.appendChild(p); });
-  document.getElementById('ov').classList.add('on');
+  document.getElementById('ov').classList.add('on'); document.body.classList.add('lock');
 }
-document.getElementById('x').onclick = () => document.getElementById('ov').classList.remove('on');
+document.getElementById('x').onclick = () => { document.getElementById('ov').classList.remove('on'); document.body.classList.remove('lock'); };
 
 </script>
 </body>
