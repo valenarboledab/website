@@ -133,7 +133,7 @@ button:active,.pill:active,.pill-btn:active,.pill-dark:active,.pill-ghost:active
   </header>
 
   <div class="viewer">
-    <model-viewer id="mv" src="modelo.glb?v=21" alt="Modelo 3D de la pérgola de la terraza"
+    <model-viewer id="mv" src="modelo.glb?v=22" alt="Modelo 3D de la pérgola de la terraza"
       camera-controls touch-action="pan-y" auto-rotate auto-rotate-delay="4000" rotation-per-second="12deg"
       shadow-intensity="1" shadow-softness="0.8" exposure="1.05" environment-image="neutral"
       camera-orbit="35deg 58deg 34m" min-camera-orbit="auto auto 3m" max-camera-orbit="auto 92deg 70m"
@@ -141,9 +141,9 @@ button:active,.pill:active,.pill-btn:active,.pill-dark:active,.pill-ghost:active
     <div class="load" id="load">Cargando modelo 3D…</div>
   </div>
   <div class="views" role="group" aria-label="Qué mostrar">
-    <button data-m="modelo.glb?v=21" aria-pressed="true">Todo</button>
-    <button data-m="modelo_estructura.glb?v=21">Estructura</button>
-    <button data-m="modelo_arquitectura.glb?v=21">Arquitectura</button>
+    <button data-m="modelo.glb?v=22" aria-pressed="true">Todo</button>
+    <button data-m="modelo_estructura.glb?v=22">Estructura</button>
+    <button data-m="modelo_arquitectura.glb?v=22">Arquitectura</button>
   </div>
   <div class="views teja" role="group" aria-label="Color de la teja">
     <button data-teja="trans" aria-pressed="true">Teja transparente</button>
@@ -242,9 +242,9 @@ button:active,.pill:active,.pill-btn:active,.pill-dark:active,.pill-ghost:active
     btns.forEach(x => x.setAttribute('aria-pressed', x === b));
     if (mv.getAttribute('src') !== b.dataset.m) { const o = mv.getCameraOrbit(), t = mv.getCameraTarget(); load.style.opacity = 1; mv.src = b.dataset.m; mv.addEventListener('load', () => { mv.cameraOrbit = `${o.theta}rad ${o.phi}rad ${o.radius}m`; mv.cameraTarget = `${t.x}m ${t.y}m ${t.z}m`; }, {once: true}); }
   }));
-  const TEJA = {trans: [0.8, 0.85, 0.9, 0.3], negra: [0.02, 0.02, 0.022, 0.88]};
+  const TEJA = {trans: [0.9, 0.94, 0.98, 0.55], negra: [0.06, 0.06, 0.07, 1]};
   let teja = 'trans';
-  const pintaTeja = () => { const m = mv.model && mv.model.materials.find(x => x.name === 'Policarbonato'); if (m) { m.pbrMetallicRoughness.setBaseColorFactor(TEJA[teja]); m.pbrMetallicRoughness.setRoughnessFactor(teja === 'negra' ? 0.3 : 0.5); } };
+  const pintaTeja = () => { const m = mv.model && mv.model.materials.find(x => x.name === 'Policarbonato'); if (m) { m.pbrMetallicRoughness.setBaseColorFactor(TEJA[teja]); m.pbrMetallicRoughness.setRoughnessFactor(0.18); } };
   mv.addEventListener('load', pintaTeja);
   const tBtns = [...document.querySelectorAll('.teja button')];
   tBtns.forEach(b => b.addEventListener('click', () => { teja = b.dataset.teja; tBtns.forEach(x => x.setAttribute('aria-pressed', x === b)); pintaTeja(); }));
