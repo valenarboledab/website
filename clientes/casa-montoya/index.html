@@ -159,17 +159,6 @@ button:active,.pill:active,.pill-btn:active,.pill-dark:active,.pill-ghost:active
   <p class="hint">La Casa 22 son dos viviendas: la Casa A, al nivel de la terraza (al norte de la pérgola), y la Casa B, debajo de la terraza, cuyo techo es la losa donde se apoya la pérgola. Ambas están modeladas de forma aproximada a partir del plano récord de diciembre de 2022; su posición y medidas se deben verificar en obra.</p>
   <p class="hint">Terraza según las fotos de dron: las zonas grises son materos (jardín en L al oeste, franja al suroeste y rectángulo al este bajo la cubierta fija), la placa café lleva la banca en L con el fogón, y el jacuzzi proyectado va sobre la L de madera del lado oeste.</p>
 
-  <section>
-    <h2>Renders</h2>
-    <div class="gal" id="gal">
-      <figure><video src="Corredizas_Abrir_Cerrar_Casa_Montoya.mp4" controls playsinline muted loop preload="metadata" style="width:100%;height:auto;display:block"></video><figcaption>Cubiertas corredizas abriéndose y cerrándose</figcaption></figure>
-      <figure><video src="Recorrido_Pergola_Casa_Montoya.mp4" controls playsinline muted preload="metadata" poster="realista_aerea.jpg?v=3" style="width:100%;height:auto;display:block"></video><figcaption>Recorrido: vista aérea, llegada a la terraza y corredizas abriéndose</figcaption></figure>
-      <figure><img src="realista_aerea.jpg?v=3" alt="Vista aérea de la terraza con las pérgolas" loading="lazy"><figcaption>Vista aérea desde el sureste</figcaption></figure>
-      <figure><img src="realista_interior.jpg?v=3" alt="Vista bajo la pérgola" loading="lazy"><figcaption>Bajo la pérgola</figcaption></figure>
-      <figure><img src="realista_jacuzzi.jpg?v=3" alt="Zona del jacuzzi" loading="lazy"><figcaption>Jacuzzi sobre la L de madera</figcaption></figure>
-    </div>
-    <div class="nav"><button id="prev">Anterior</button><button id="next">Siguiente</button></div>
-  </section>
 
 
   <section id="solar">
@@ -205,16 +194,6 @@ button:active,.pill:active,.pill-btn:active,.pill-dark:active,.pill-ghost:active
     </ul>
   </section>
 
-  <section>
-    <h2>Datos de la cubierta</h2>
-    <div class="facts">
-      <div><b>7 paños</b><span>de cubierta a distintos niveles, tres de ellos corredizos</span></div>
-      <div><b>≈ 330 m²</b><span>de cubierta (63 + 42 + 40 + 65 + 62 + 58 m²)</span></div>
-      <div><b>2,61 a 4,26 m</b><span>altura a la base de la estructura según paño; nivel 0 = piso de la terraza</span></div>
-      <div><b>PTE 200×200</b><span>columnas metálicas; vigas PTE 200×300 y 100×300</span></div>
-      <div><b>5 % y 6 %</b><span>pendiente de los paños hacia sus canales</span></div>
-    </div>
-  </section>
 
   <section>
     <h2>Planos y documentos</h2>
@@ -265,10 +244,6 @@ button:active,.pill:active,.pill-btn:active,.pill-dark:active,.pill-ghost:active
     const tick = now => { const k = dur ? Math.min(1, (now - t0) / dur) : 1; seek(from + (to - from) * k); if (k < 1) raf = requestAnimationFrame(tick); }; raf = requestAnimationFrame(tick); };
   sBtn.addEventListener('click', () => { mv.autoRotate = false; tween(tAct > T / 2 ? 0 : T); });
   sRange.addEventListener('input', () => { cancelAnimationFrame(raf); mv.autoRotate = false; seek(sRange.value / 100 * T); });
-  const gal = document.getElementById('gal');
-  const step = d => gal.scrollBy({left: d * gal.clientWidth * 0.85, behavior: 'smooth'});
-  document.getElementById('prev').addEventListener('click', () => step(-1));
-  document.getElementById('next').addEventListener('click', () => step(1));
   document.addEventListener('keydown', e => { if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); });
   const tabs = [...document.querySelectorAll('[role=tab]')];
   const show = id => {
