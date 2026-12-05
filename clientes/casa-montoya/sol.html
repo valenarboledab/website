@@ -9,9 +9,14 @@
 <style>
 :root{--bg:#f5f0e8;--card:#fffdf9;--ink:#27231f;--mute:#72604e;--brown:#6c5444;--line:#e8e2d6}
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,Arial,sans-serif}
-#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
-.panel{position:fixed;left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));background:rgba(255,253,249,.94);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;gap:8px;max-width:620px;margin:0 auto;box-shadow:0 6px 24px rgba(39,35,31,.12)}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,Arial,sans-serif}
+body{display:flex;flex-direction:column}
+.stage{position:relative;flex:1;min-height:0}
+#c{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.panel{flex:0 0 auto;background:var(--card);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:grid;gap:8px}
+.panel>*{max-width:620px;width:100%;margin:0 auto}
+.mas[hidden]{display:none}.mas{display:grid;gap:8px}
+#toggle{justify-self:center;min-height:30px;font-size:12px;color:var(--mute)}
 .row{display:flex;align-items:center;gap:10px}
 .row label{min-width:52px;color:var(--mute);font-size:13px}
 .row output{min-width:92px;text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
@@ -20,7 +25,7 @@ input[type=range]{flex:1;accent-color:var(--brown);height:28px}
 button{font:500 13px Inter,sans-serif;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 button[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
 .info{font-size:12px;color:var(--mute)}
-.top{position:fixed;top:max(10px,env(safe-area-inset-top));left:10px;right:10px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}
+.top{position:absolute;top:max(10px,env(safe-area-inset-top));left:10px;right:10px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}
 .top>*{pointer-events:auto}
 .tag{background:rgba(255,253,249,.9);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:13px}
 .tag b{font-weight:600}
@@ -35,18 +40,22 @@ button[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:v
  .info{font-size:11px}
  .tag{font-size:12px;padding:5px 9px}.norte{width:40px;height:40px}
 }
-#load{position:fixed;inset:0;display:grid;place-items:center;color:var(--mute);pointer-events:none;transition:opacity .4s}
+#load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);pointer-events:none;transition:opacity .4s}
 </style>
 </head>
 <body>
+<div class="stage">
 <canvas id="c" aria-label="Modelo 3D de la pérgola con el sol"></canvas>
 <div id="load">Cargando el modelo…</div>
 <div class="top">
-  <div class="tag"><b>Simulador solar</b> · Salento, Quindío<br><span id="solpos">—</span></div>
+  <div class="tag"><span id="solpos">—</span></div>
   <div class="norte" title="Norte"><svg viewBox="0 0 30 30" id="brujula"><polygon points="15,3 20,17 15,14 10,17" fill="#27231f"/><text x="15" y="28" text-anchor="middle" font-size="9" font-family="Inter" fill="#27231f">N</text></svg></div>
+</div>
 </div>
 <div class="panel">
   <div class="row"><label for="hora">Hora</label><input id="hora" type="range" min="330" max="1110" step="5" value="600"><output id="horaO">10:00 a. m.</output></div>
+  <button id="toggle" aria-expanded="false" aria-controls="mas">Más opciones ▾</button>
+  <div class="mas" id="mas" hidden>
   <div class="row"><label for="dia">Fecha</label><input id="dia" type="range" min="1" max="365" step="1" value="172"><output id="diaO">21 jun</output></div>
   <div class="row"><label for="corr">Corredizas</label><input id="corr" type="range" min="0" max="100" step="1" value="0"><output id="corrO">Cerradas</output></div>
   <div class="btns">
@@ -58,6 +67,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:v
     <button data-d="172">21 jun</button><button data-d="80">21 mar</button><button data-d="266">23 sep</button><button data-d="355">21 dic</button>
   </div>
   <div class="info">Hora de Colombia · Modelo hecho con IA, puede tener diferencias.</div>
+  </div>
 </div>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <script type="module">
@@ -135,7 +145,7 @@ function update() {
   const up = Math.max(0, Math.min(1, s.alt / 12));
   sun.intensity = 3.0 * up; hemi.intensity = 0.15 + 0.45 * up;
   scene.background.copy(night).lerp(sky, up);
-  document.getElementById('solpos').textContent = s.alt > 0 ? `Sol a ${s.alt.toFixed(0)}° de altura, desde el ${card(s.az)} (${s.az.toFixed(0)}°)` : 'El sol está bajo el horizonte';
+  document.getElementById('solpos').textContent = s.alt > 0 ? `☀ ${s.alt.toFixed(0)}° · desde el ${card(s.az)}` : 'El sol está bajo el horizonte';
 }
 function setCorr() { const p = +corr.value / 100; document.getElementById('corrO').textContent = p === 0 ? 'Cerradas' : (p === 1 ? 'Abiertas' : `${Math.round(p * 100)} %`); if (action) { action.time = Math.min(p * clipDur, clipDur - 0.001); mixer.update(0); } }
 hora.addEventListener('input', update); dia.addEventListener('input', update); corr.addEventListener('input', setCorr);
@@ -144,7 +154,11 @@ document.querySelectorAll('[data-d]').forEach(b => b.addEventListener('click', (
 let playing = false; const pBtn = document.getElementById('play');
 pBtn.addEventListener('click', () => { playing = !playing; pBtn.setAttribute('aria-pressed', playing); pBtn.textContent = playing ? '❚❚ Pausar' : '▶ Pasar el día'; });
 const brujula = document.getElementById('brujula');
-function resize() { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+const tg = document.getElementById('toggle'), mas = document.getElementById('mas');
+const setMas = o => { mas.hidden = !o; tg.setAttribute('aria-expanded', o); tg.textContent = o ? 'Menos opciones ▴' : 'Más opciones ▾'; requestAnimationFrame(resize); };
+tg.addEventListener('click', () => setMas(mas.hidden));
+if (innerHeight > 760 && innerWidth > 700) setMas(true);
+function resize() { const st = canvas.parentElement, w = st.clientWidth, h = st.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
 addEventListener('resize', resize); resize();
 let last = performance.now();
 renderer.setAnimationLoop(t => {
