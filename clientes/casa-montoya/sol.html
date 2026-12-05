@@ -26,6 +26,15 @@ button[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:v
 .tag b{font-weight:600}
 .norte{width:46px;height:46px;border-radius:50%;background:rgba(255,253,249,.9);border:1px solid var(--line);display:grid;place-items:center;font-weight:600}
 .norte svg{width:30px;height:30px}
+@media (max-width:560px){
+ .panel{padding:10px 12px;gap:6px;border-radius:12px}
+ .row label{min-width:74px;font-size:12px}.row output{min-width:78px;font-size:14px}
+ input[type=range]{height:24px}
+ .btns{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.btns::-webkit-scrollbar{display:none}
+ button{flex:0 0 auto;min-height:34px;padding:0 11px;font-size:13px;white-space:nowrap}
+ .info{font-size:11px}
+ .tag{font-size:12px;padding:5px 9px}.norte{width:40px;height:40px}
+}
 #load{position:fixed;inset:0;display:grid;place-items:center;color:var(--mute);pointer-events:none;transition:opacity .4s}
 </style>
 </head>
@@ -41,14 +50,14 @@ button[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:v
   <div class="row"><label for="dia">Fecha</label><input id="dia" type="range" min="1" max="365" step="1" value="172"><output id="diaO">21 jun</output></div>
   <div class="row"><label for="corr">Corredizas</label><input id="corr" type="range" min="0" max="100" step="1" value="0"><output id="corrO">Cerradas</output></div>
   <div class="btns">
-    <button data-teja="trans" aria-pressed="true">Teja transparente</button>
-    <button data-teja="negra" aria-pressed="false">Teja negra</button>
+    <button data-teja="trans" aria-pressed="true">Transparente</button>
+    <button data-teja="negra" aria-pressed="false">Negra</button>
     <button id="play" aria-pressed="false">▶ Pasar el día</button>
   </div>
-  <div class="btns">
+  <div class="btns fechas">
     <button data-d="172">21 jun</button><button data-d="80">21 mar</button><button data-d="266">23 sep</button><button data-d="355">21 dic</button>
   </div>
-  <div class="info">Hora oficial de Colombia. Con teja transparente la luz pasa casi toda; con teja negra la teja da sombra. Modelo generado con IA a partir de los planos: puede tener diferencias.</div>
+  <div class="info">Hora de Colombia · Modelo hecho con IA, puede tener diferencias.</div>
 </div>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <script type="module">
