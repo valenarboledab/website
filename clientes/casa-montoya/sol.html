@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Simulador solar · Pérgola Casa Montoya</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f0e8;--card:#fffdf9;--ink:#27231f;--mute:#72604e;--brown:#6c5444;--line:#e8e2d6}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,Arial,sans-serif}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.panel{position:fixed;left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));background:rgba(255,253,249,.94);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;gap:8px;max-width:620px;margin:0 auto;box-shadow:0 6px 24px rgba(39,35,31,.12)}
+.row{display:flex;align-items:center;gap:10px}
+.row label{min-width:52px;color:var(--mute);font-size:13px}
+.row output{min-width:92px;text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+input[type=range]{flex:1;accent-color:var(--brown);height:28px}
+.btns{display:flex;flex-wrap:wrap;gap:6px}
+button{font:500 13px Inter,sans-serif;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.info{font-size:12px;color:var(--mute)}
+.top{position:fixed;top:max(10px,env(safe-area-inset-top));left:10px;right:10px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}
+.top>*{pointer-events:auto}
+.tag{background:rgba(255,253,249,.9);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:13px}
+.tag b{font-weight:600}
+.norte{width:46px;height:46px;border-radius:50%;background:rgba(255,253,249,.9);border:1px solid var(--line);display:grid;place-items:center;font-weight:600}
+.norte svg{width:30px;height:30px}
+#load{position:fixed;inset:0;display:grid;place-items:center;color:var(--mute);pointer-events:none;transition:opacity .4s}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="Modelo 3D de la pérgola con el sol"></canvas>
+<div id="load">Cargando el modelo…</div>
+<div class="top">
+  <div class="tag"><b>Simulador solar</b> · Salento, Quindío<br><span id="solpos">—</span></div>
+  <div class="norte" title="Norte"><svg viewBox="0 0 30 30" id="brujula"><polygon points="15,3 20,17 15,14 10,17" fill="#27231f"/><text x="15" y="28" text-anchor="middle" font-size="9" font-family="Inter" fill="#27231f">N</text></svg></div>
+</div>
+<div class="panel">
+  <div class="row"><label for="hora">Hora</label><input id="hora" type="range" min="330" max="1110" step="5" value="600"><output id="horaO">10:00 a. m.</output></div>
+  <div class="row"><label for="dia">Fecha</label><input id="dia" type="range" min="1" max="365" step="1" value="172"><output id="diaO">21 jun</output></div>
+  <div class="row"><label for="corr">Corredizas</label><input id="corr" type="range" min="0" max="100" step="1" value="0"><output id="corrO">Cerradas</output></div>
+  <div class="btns">
+    <button data-teja="trans" aria-pressed="true">Teja transparente</button>
+    <button data-teja="negra" aria-pressed="false">Teja negra</button>
+    <button id="play" aria-pressed="false">▶ Pasar el día</button>
+  </div>
+  <div class="btns">
+    <button data-d="172">21 jun</button><button data-d="80">21 mar</button><button data-d="266">23 sep</button><button data-d="355">21 dic</button>
+  </div>
+  <div class="info">Hora oficial de Colombia. Con teja transparente la luz pasa casi toda; con teja negra la teja da sombra. Modelo generado con IA a partir de los planos: puede tener diferencias.</div>
+</div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+
+const LAT = 4.637, LON = -75.570, TZ = -5;
+function sunPos(doy, minutes) {
+  const g = 2 * Math.PI / 365 * (doy - 1 + (minutes / 60 - 12) / 24);
+  const eot = 229.18 * (0.000075 + 0.001868 * Math.cos(g) - 0.032077 * Math.sin(g) - 0.014615 * Math.cos(2 * g) - 0.040849 * Math.sin(2 * g));
+  const dec = 0.006918 - 0.399912 * Math.cos(g) + 0.070257 * Math.sin(g) - 0.006758 * Math.cos(2 * g) + 0.000907 * Math.sin(2 * g) - 0.002697 * Math.cos(3 * g) + 0.00148 * Math.sin(3 * g);
+  const tst = minutes + eot + 4 * LON - 60 * TZ, ha = (tst / 4 - 180) * Math.PI / 180, la = LAT * Math.PI / 180;
+  const cz = Math.sin(la) * Math.sin(dec) + Math.cos(la) * Math.cos(dec) * Math.cos(ha), z = Math.acos(Math.max(-1, Math.min(1, cz)));
+  let az = Math.atan2(Math.sin(ha), Math.cos(ha) * Math.sin(la) - Math.tan(dec) * Math.cos(la)) * 180 / Math.PI + 180;
+  return {alt: 90 - z * 180 / Math.PI, az: (az + 360) % 360};
+}
+
+const canvas = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({canvas, antialias: true});
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.outputColorSpace = THREE.SRGBColorSpace;
+const scene = new THREE.Scene();
+const sky = new THREE.Color(0xdfe8ee), night = new THREE.Color(0x2c3440);
+scene.background = sky.clone();
+const camera = new THREE.PerspectiveCamera(40, 1, 0.5, 600);
+camera.position.set(42, 36, 24);
+const controls = new OrbitControls(camera, canvas);
+controls.target.set(10.5, 0.5, -10.5); controls.enableDamping = true; controls.maxPolarAngle = Math.PI * 0.495; controls.minDistance = 4; controls.maxDistance = 120;
+const hemi = new THREE.HemisphereLight(0xdfe8f2, 0x6d7a5a, 0.55); scene.add(hemi);
+const sun = new THREE.DirectionalLight(0xfff1dc, 3.0);
+sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+const sc = sun.shadow.camera; sc.left = -24; sc.right = 24; sc.top = 24; sc.bottom = -24; sc.near = 1; sc.far = 140;
+sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.03;
+scene.add(sun); scene.add(sun.target); sun.target.position.set(10.5, 0, -10.5);
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), new THREE.MeshStandardMaterial({color: 0x5f7a45, roughness: 1}));
+ground.rotation.x = -Math.PI / 2; ground.position.set(10.5, -3.36, -10.5); ground.receiveShadow = true; scene.add(ground);
+
+const roof = []; let mixer = null, action = null, clipDur = 3;
+const TEJA = {trans: {c: [0.8, 0.85, 0.9], o: 0.3, cast: false}, negra: {c: [0.02, 0.02, 0.022], o: 0.9, cast: true}};
+let teja = 'trans';
+function aplicaTeja() {
+  const t = TEJA[teja];
+  roof.forEach(m => { m.material.color.setRGB(...t.c); m.material.opacity = t.o; m.castShadow = t.cast; m.material.needsUpdate = true; });
+}
+new GLTFLoader().load('modelo.glb?v=21', g => {
+  g.scene.traverse(o => {
+    if (!o.isMesh) return;
+    o.castShadow = true; o.receiveShadow = true;
+    const mats = Array.isArray(o.material) ? o.material : [o.material];
+    if (mats.some(m => m.name === 'Policarbonato')) { o.material = o.material.clone(); o.material.transparent = true; o.material.depthWrite = false; roof.push(o); }
+    else if (mats.some(m => m.transparent)) o.castShadow = false;
+  });
+  scene.add(g.scene);
+  const clip = g.animations.find(a => a.name === 'Corredizas');
+  if (clip) { mixer = new THREE.AnimationMixer(g.scene); action = mixer.clipAction(clip); action.play(); action.paused = true; clipDur = clip.duration; setCorr(); }
+  aplicaTeja(); update(); document.getElementById('load').style.opacity = 0;
+}, undefined, () => { document.getElementById('load').textContent = 'No se pudo cargar el modelo. Recarga la página.'; });
+
+const hora = document.getElementById('hora'), dia = document.getElementById('dia'), corr = document.getElementById('corr');
+const MES = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const fmtDia = d => { const dt = new Date(Date.UTC(2026, 0, d)); return `${dt.getUTCDate()} ${MES[dt.getUTCMonth()]}`; };
+const fmtHora = m => { let h = Math.floor(m / 60), mm = String(m % 60).padStart(2, '0'); const ap = h < 12 ? 'a. m.' : (h === 12 ? 'm.' : 'p. m.'); const h12 = h > 12 ? h - 12 : h; return `${h12}:${mm} ${ap}`; };
+const card = a => ['N','NE','E','SE','S','SO','O','NO'][Math.round(a / 45) % 8];
+function update() {
+  const m = +hora.value, d = +dia.value, s = sunPos(d, m);
+  document.getElementById('horaO').textContent = fmtHora(m);
+  document.getElementById('diaO').textContent = fmtDia(d);
+  const alt = s.alt * Math.PI / 180, az = s.az * Math.PI / 180;
+  const v = new THREE.Vector3(Math.sin(az) * Math.cos(alt), Math.sin(alt), -Math.cos(az) * Math.cos(alt));
+  sun.position.copy(sun.target.position).addScaledVector(v, 70);
+  const up = Math.max(0, Math.min(1, s.alt / 12));
+  sun.intensity = 3.0 * up; hemi.intensity = 0.15 + 0.45 * up;
+  scene.background.copy(night).lerp(sky, up);
+  document.getElementById('solpos').textContent = s.alt > 0 ? `Sol a ${s.alt.toFixed(0)}° de altura, desde el ${card(s.az)} (${s.az.toFixed(0)}°)` : 'El sol está bajo el horizonte';
+}
+function setCorr() { const p = +corr.value / 100; document.getElementById('corrO').textContent = p === 0 ? 'Cerradas' : (p === 1 ? 'Abiertas' : `${Math.round(p * 100)} %`); if (action) { action.time = Math.min(p * clipDur, clipDur - 0.001); mixer.update(0); } }
+hora.addEventListener('input', update); dia.addEventListener('input', update); corr.addEventListener('input', setCorr);
+document.querySelectorAll('[data-teja]').forEach(b => b.addEventListener('click', () => { teja = b.dataset.teja; document.querySelectorAll('[data-teja]').forEach(x => x.setAttribute('aria-pressed', x === b)); aplicaTeja(); }));
+document.querySelectorAll('[data-d]').forEach(b => b.addEventListener('click', () => { dia.value = b.dataset.d; update(); }));
+let playing = false; const pBtn = document.getElementById('play');
+pBtn.addEventListener('click', () => { playing = !playing; pBtn.setAttribute('aria-pressed', playing); pBtn.textContent = playing ? '❚❚ Pausar' : '▶ Pasar el día'; });
+const brujula = document.getElementById('brujula');
+function resize() { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+addEventListener('resize', resize); resize();
+let last = performance.now();
+renderer.setAnimationLoop(t => {
+  const dt = (t - last) / 1000; last = t;
+  if (playing) { let m = +hora.value + dt * 60; if (m > 1110) m = 330; hora.value = m; update(); }
+  controls.update();
+  const dir = new THREE.Vector3().subVectors(controls.target, camera.position); const ang = Math.atan2(dir.x, -dir.z);
+  brujula.style.transform = `rotate(${-ang}rad)`;
+  renderer.render(scene, camera);
+});
+</script>
+</body>
+</html>
